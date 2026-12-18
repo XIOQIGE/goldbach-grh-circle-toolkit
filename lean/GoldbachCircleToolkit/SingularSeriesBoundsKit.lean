@@ -40,7 +40,7 @@ noncomputable def singularSeries (m : ℕ) : ℝ :=
 /-- Every factor of the singular series is at least one, since `p ≥ 3` gives
 `p - 1 ≥ p - 2 > 0`. -/
 theorem one_le_singularSeries (m : ℕ) : 1 ≤ singularSeries m := by
-  refine Finset.one_le_prod ?_
+  refine Finset.one_le_prod₀ ?_
   intro p hp
   rw [Finset.mem_filter] at hp
   have hp3 : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.2
@@ -61,21 +61,27 @@ theorem singularSeries_one : singularSeries 1 = 1 := by
 factors of `m` a subset of those of `n`, and every factor is at least one. -/
 theorem singularSeries_mono {m n : ℕ} (h : m ∣ n) (hn : n ≠ 0) :
     singularSeries m ≤ singularSeries n := by
-  have hsub : m.primeFactors.filter (fun p : ℕ => 2 < p)
-      ⊆ n.primeFactors.filter (fun p : ℕ => 2 < p) :=
-    Finset.filter_subset_filter _ (Nat.primeFactors_mono h hn)
-  refine Finset.prod_le_prod_of_subset_of_one_le hsub ?_ ?_
-  · intro p hp
+  let f : ℕ → ℝ := fun p => ((p : ℝ) - 1) / ((p : ℝ) - 2)
+  let s := m.primeFactors.filter (fun p : ℕ => 2 < p)
+  let t := n.primeFactors.filter (fun p : ℕ => 2 < p)
+  have hsub : s ⊆ t := Finset.filter_subset_filter _ (Nat.primeFactors_mono h hn)
+  have h1 : ∀ p ∈ t, (1 : ℝ) ≤ f p := by
+    intro p hp
     rw [Finset.mem_filter] at hp
     have hp3 : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.2
     have hpos : (0 : ℝ) < (p : ℝ) - 2 := by linarith
-    exact div_nonneg (by linarith) (le_of_lt hpos)
-  · intro p hp _hp
-    rw [Finset.mem_filter] at hp
-    have hp3 : (3 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.2
-    have hpos : (0 : ℝ) < (p : ℝ) - 2 := by linarith
+    dsimp [f]
     rw [le_div_iff₀ hpos]
     linarith
+  have hs_nonneg : 0 ≤ ∏ p ∈ s, f p :=
+    Finset.prod_nonneg fun p hp => le_trans zero_le_one (h1 p (hsub hp))
+  have hdiff_one : 1 ≤ ∏ p ∈ t \ s, f p :=
+    Finset.one_le_prod₀ fun p hp => h1 p (Finset.sdiff_subset hp)
+  have hsplit : (∏ p ∈ t, f p) = (∏ p ∈ s, f p) * (∏ p ∈ t \ s, f p) := by
+    rw [← Finset.prod_union disjoint_sdiff_self_right, Finset.union_sdiff_of_subset hsub]
+  change (∏ p ∈ s, f p) ≤ ∏ p ∈ t, f p
+  rw [hsplit]
+  exact le_mul_of_one_le_right hs_nonneg hdiff_one
 
 /-- The singular series is multiplicative on coprime arguments: the prime factors of
 `m * n` are the union of those of `m` and `n`, and for coprime arguments that union is
