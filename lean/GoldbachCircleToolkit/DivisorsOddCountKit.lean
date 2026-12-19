@@ -30,7 +30,8 @@ number is a square exactly when all prime exponents are even).
 
 namespace GoldbachCircleToolkit.DivisorsOddCountKit
 
-/-- A product of natural numbers is odd iff every factor is odd. -/
+/-- A product of natural numbers is odd iff every factor is odd.  This is the arbitrary-index
+version of `GoldbachCircleToolkit.EulerFormKit.odd_prod_iff` (stated there for `Finset ℕ`). -/
 theorem prod_odd_iff {ι : Type*} (s : Finset ι) (f : ι → ℕ) :
     Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
   classical
