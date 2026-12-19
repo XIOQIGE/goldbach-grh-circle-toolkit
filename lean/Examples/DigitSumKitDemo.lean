@@ -34,4 +34,13 @@ theorem digitSum_one_pow : digitSum 10 100 = 1 :=
 theorem digitSum_eq_one_iff_ten {n : ℕ} : digitSum 10 n = 1 ↔ ∃ k : ℕ, n = 10 ^ k :=
   digitSum_eq_one_iff (by decide)
 
+/-- Adding one increases the digit sum by at most one: `99 + 1 = 100`. -/
+theorem digitSum_succ_example : digitSum 10 (99 + 1) ≤ digitSum 10 99 + 1 :=
+  digitSum_succ_le (by decide) 99
+
+/-- The digit sum is subadditive. -/
+theorem digitSum_add_example :
+    digitSum 10 (1234 + 5678) ≤ digitSum 10 1234 + digitSum 10 5678 :=
+  digitSum_add_le (by decide) 1234 5678
+
 end GoldbachCircleToolkitExamples.DigitSum
