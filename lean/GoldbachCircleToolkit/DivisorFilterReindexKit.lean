@@ -41,7 +41,8 @@ namespace GoldbachCircleToolkit.DivisorFilterReindexKit
 
 /-- Reindexing a divisor sum filtered by divisibility: for `M ≠ 0` and `d ∣ M`,
 summing over the divisors of `M` that are multiples of `d` is summing `f (d * t)` over
-`t ∣ M / d`. -/
+`t ∣ M / d`.  (The range-based analogue is
+`GoldbachCircleToolkit.CoprimeExponentialSum.sum_range_filter_dvd`.) -/
 theorem sum_divisors_filter_dvd {A : Type*} [AddCommMonoid A] {M d : ℕ} (hM : M ≠ 0) (hd : d ∣ M) (f : ℕ → A) :
     ∑ e ∈ M.divisors, (if d ∣ e then f e else 0) = ∑ t ∈ (M / d).divisors, f (d * t) := by
   classical
@@ -71,7 +72,8 @@ theorem sum_divisors_filter_dvd {A : Type*} [AddCommMonoid A] {M d : ℕ} (hM : 
   exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hd0) h
 
 /-- The complementary-divisor involution on a positive integer: `t ↦ N / t` permutes the
-divisors of `N`. -/
+divisors of `N`.  This is the `AddCommMonoid`-valued form of
+`GoldbachCircleToolkit.SelbergApp.sum_divisors_div_eq_sum_divisors` (the `ℝ` case). -/
 theorem sum_divisors_div {A : Type*} [AddCommMonoid A] {N : ℕ} (hN : N ≠ 0) (g : ℕ → A) :
     ∑ t ∈ N.divisors, g (N / t) = ∑ t ∈ N.divisors, g t := by
   classical
@@ -113,7 +115,10 @@ theorem sum_divisors_filter_dvd_div {A : Type*} [AddCommMonoid A] {M l : ℕ} (h
 
 
 /-- For coprime `a, b` the divisors of `a * b` are the products `e * t` with `e ∣ a` and `t ∣ b`:
-`∑ d ∈ (a * b).divisors, f d = ∑ e ∈ a.divisors, ∑ t ∈ b.divisors, f (e * t)`. -/
+`∑ d ∈ (a * b).divisors, f d = ∑ e ∈ a.divisors, ∑ t ∈ b.divisors, f (e * t)`.
+  For a multiplicative `f` this yields
+`GoldbachCircleToolkit.SelbergSieve.sum_divisors_mul_of_coprime` (the product of the two
+divisor sums); here `f` is an arbitrary weight and the right-hand side is the double sum. -/
 theorem sum_divisors_mul_of_coprime {A : Type*} [AddCommMonoid A] {a b : ℕ}
     (hab : Nat.Coprime a b) (f : ℕ → A) :
     ∑ d ∈ (a * b).divisors, f d = ∑ e ∈ a.divisors, ∑ t ∈ b.divisors, f (e * t) := by
