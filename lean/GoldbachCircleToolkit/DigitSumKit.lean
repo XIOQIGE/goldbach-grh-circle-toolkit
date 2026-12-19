@@ -25,7 +25,8 @@ itself, appending `k` trailing zeros (multiplying by `b ^ k`) does not change it
 congruent to `n` modulo `b - 1`, it is at most `n`, and it is positive exactly for `n ≠ 0`.
 
 These are the usual first properties of digit sums; none of them needs the base to be
-prime, and none uses analysis.
+prime, and none uses analysis.  `digitSum_eq_one_iff` identifies the numbers of digit sum one:
+they are exactly the powers of the base.
 -/
 
 namespace GoldbachCircleToolkit.DigitSumKit
@@ -109,5 +110,48 @@ theorem digitSum_eq_zero_iff {b n : ℕ} (hb : 1 < b) : digitSum b n = 0 ↔ n =
     omega
   · rintro rfl
     simp
+
+/-- The digit sum equals one exactly at the powers of the base. -/
+theorem digitSum_eq_one_iff {b n : ℕ} (hb : 2 ≤ b) :
+    digitSum b n = 1 ↔ ∃ k : ℕ, n = b ^ k := by
+  constructor
+  · intro h
+    induction n using Nat.strongRecOn with
+    | ind n ih =>
+      rcases Nat.eq_zero_or_pos n with hn0 | hn
+      · subst hn0; simp at h
+      · have hb1 : 1 < b := by omega
+        have hdef := Nat.digits_def' hb1 hn
+        rw [digitSum, hdef, List.sum_cons] at h
+        have hq : n / b < n := Nat.div_lt_self hn (by omega)
+        rcases Nat.eq_zero_or_pos (n % b) with hr | hr
+        · have hds : digitSum b (n / b) = 1 := by
+            simp only [digitSum]; omega
+          obtain ⟨k, hk⟩ := ih (n / b) hq hds
+          refine ⟨k + 1, ?_⟩
+          have hdiv : n = b * (n / b) + n % b := (Nat.div_add_mod n b).symm
+          rw [hr, hk] at hdiv
+          rw [pow_succ']
+          exact hdiv
+        · have hrem : n % b = 1 := by omega
+          have hds : digitSum b (n / b) = 0 := by
+            simp only [digitSum]; omega
+          have hzero := (digitSum_eq_zero_iff hb1).mp hds
+          refine ⟨0, ?_⟩
+          have hdiv : n = b * (n / b) + n % b := (Nat.div_add_mod n b).symm
+          rw [hzero, hrem] at hdiv
+          simpa using hdiv
+  · rintro ⟨k, rfl⟩
+    induction k with
+    | zero => simpa using digitSum_lt_base (b := b) (n := 1) (by decide) (by omega)
+    | succ k ih =>
+      rw [pow_succ']
+      have h := digitSum_mul_pow (b := b) (k := 1) (n := b ^ k) (by omega) (by positivity)
+      rw [pow_one] at h
+      rw [h, ih]
+
+/-- The powers of the base have digit sum one. -/
+theorem digitSum_pow (b k : ℕ) (hb : 2 ≤ b) : digitSum b (b ^ k) = 1 :=
+  (digitSum_eq_one_iff hb).mpr ⟨k, rfl⟩
 
 end GoldbachCircleToolkit.DigitSumKit

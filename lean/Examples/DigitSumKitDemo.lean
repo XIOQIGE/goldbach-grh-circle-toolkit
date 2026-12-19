@@ -26,4 +26,12 @@ theorem digitSum_mod_nine : digitSum 10 1234 ≡ 1234 [MOD 9] :=
 theorem digitSum_le_1234 : digitSum 10 1234 ≤ 1234 :=
   digitSum_le (by decide) 1234
 
+/-- The digit sum is one exactly at the powers of the base: `100 = 10^2`. -/
+theorem digitSum_one_pow : digitSum 10 100 = 1 :=
+  digitSum_pow 10 2 (by decide)
+
+/-- `digitSum 10 = 1` characterises the powers of ten. -/
+theorem digitSum_eq_one_iff_ten {n : ℕ} : digitSum 10 n = 1 ↔ ∃ k : ℕ, n = 10 ^ k :=
+  digitSum_eq_one_iff (by decide)
+
 end GoldbachCircleToolkitExamples.DigitSum
