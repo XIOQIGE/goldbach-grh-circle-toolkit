@@ -1,7 +1,7 @@
 {
   "id": "DigitSumKit",
   "kind": "lean",
-  "stage": "sieve-linnik",
+  "stage": "algebra",
   "summary": "Base-b digit sum (sum of Nat.digits b n): below the base it is the number itself, multiplying by b^k (appending trailing zeros) leaves it unchanged, it is congruent to n modulo b - 1, it is at most n, it is positive exactly for n != 0, and it is zero exactly at n = 0.",
   "path": "lean/GoldbachCircleToolkit/DigitSumKit.lean",
   "symbols": [
