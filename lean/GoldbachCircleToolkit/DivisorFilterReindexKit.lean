@@ -112,4 +112,16 @@ theorem sum_divisors_filter_dvd_div {A : Type*} [AddCommMonoid A] {M l : ℕ} (h
   exact hsum
 
 
+/-- For coprime `a, b` the divisors of `a * b` are the products `e * t` with `e ∣ a` and `t ∣ b`:
+`∑ d ∈ (a * b).divisors, f d = ∑ e ∈ a.divisors, ∑ t ∈ b.divisors, f (e * t)`. -/
+theorem sum_divisors_mul_of_coprime {A : Type*} [AddCommMonoid A] {a b : ℕ}
+    (hab : Nat.Coprime a b) (f : ℕ → A) :
+    ∑ d ∈ (a * b).divisors, f d = ∑ e ∈ a.divisors, ∑ t ∈ b.divisors, f (e * t) := by
+  classical
+  rw [hab.divisors_mul, Finset.sum_map]
+  change ∑ x ∈ (a.divisors ×ˢ b.divisors).attach, f (x.val.1 * x.val.2) = _
+  have h := Finset.sum_attach (s := a.divisors ×ˢ b.divisors)
+    (f := fun p : ℕ × ℕ => f (p.1 * p.2))
+  rw [h, Finset.sum_product]
+
 end GoldbachCircleToolkit.DivisorFilterReindexKit
