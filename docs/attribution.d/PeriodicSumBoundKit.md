@@ -1,0 +1,7 @@
+# Attribution for `PeriodicSumBoundKit`
+
+- **Contributor and license.** `XIOQIGE`, Apache-2.0 (see [LICENSE](../../LICENSE)).
+- **Module and example.** [PeriodicSumBoundKit.lean](../../lean/GoldbachCircleToolkit/PeriodicSumBoundKit.lean) and [PeriodicSumBoundKitDemo.lean](../../lean/Examples/PeriodicSumBoundKitDemo.lean).
+- **Nature and sources (adapted or not).** This module is an **independent formalization (not an adapted rewrite)**: no upstream module text is copied or adapted. It proves the elementary bound `‖∑ n ∈ range N, f n‖ ≤ q * D` for a `q`-periodic sequence with zero sum over a period, valid in any seminormed additive commutative group. Motivation: the module corresponds to a frequently re-proved pure-Mathlib pattern reported by the repository's own deterministic `distill_knowledge.py mine-upstream` scan (issue #175's mining workflow); the Lean proof here is this module's own and uses Mathlib's `Finset.sum_range_add`, `norm_sum_le` and `Nat.div_add_mod`. No third-party source is copied wholesale and no external axiom is used.
+- **Model / harness.** Module, demo, catalog and attribution written with model `deepseek-flash` via DeepSeek Harness.
+- **Verification.** Compiled with the project's pinned environment (Lean 4.36.0 `611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) using `lake env lean`; `#print axioms` only `[propext, Classical.choice, Quot.sound]`; no `sorry`. The repository's own `verify.py` was not run here; the repository CI / maintainer run is the authoritative check.
