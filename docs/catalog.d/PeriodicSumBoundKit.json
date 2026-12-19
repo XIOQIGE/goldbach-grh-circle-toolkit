@@ -1,7 +1,7 @@
 {
   "id": "PeriodicSumBoundKit",
   "kind": "lean",
-  "stage": "sieve-linnik",
+  "stage": "harmonic",
   "summary": "Partial sums of a periodic zero-mean bounded sequence: iterating periodicity, the whole-period sum as the number of periods times the period sum, and the bound |sum_{n<N} f n| <= q * D for q-periodic f with zero period mean and ||f n|| <= D.",
   "path": "lean/GoldbachCircleToolkit/PeriodicSumBoundKit.lean",
   "symbols": [
