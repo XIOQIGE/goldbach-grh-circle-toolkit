@@ -249,4 +249,48 @@ theorem digitSum_add_le {b : ℕ} (hb : 2 ≤ b) (x y : ℕ) :
             omega
   exact hmain (x + y) x y rfl
 
+/-- `digitSum b (b * x) = digitSum b x` (appending one trailing zero). -/
+theorem digitSum_mul_base {b x : ℕ} (hb : 1 < b) : digitSum b (b * x) = digitSum b x := by
+  rcases Nat.eq_zero_or_pos x with rfl | hx
+  · simp [digitSum_zero]
+  · have h := digitSum_mul_pow (b := b) (k := 1) (n := x) hb hx
+    simpa using h
+
+/-- For `r < b`, `digitSum b (m * r) ≤ digitSum b m * r`. -/
+theorem digitSum_mul_le_of_lt {b m r : ℕ} (hb : 2 ≤ b) (hr : r < b) :
+    digitSum b (m * r) ≤ digitSum b m * r := by
+  induction r with
+  | zero => simp [digitSum_zero]
+  | succ r ih =>
+      have hrb : r < b := by omega
+      have hsplit : m * (r + 1) = m * r + m := by ring
+      rw [hsplit]
+      have hadd := digitSum_add_le hb (m * r) m
+      have hih := ih hrb
+      have hfin : digitSum b m * (r + 1) = digitSum b m * r + digitSum b m := by ring
+      omega
+
+/-- The base-`b` digit sum is submultiplicative: `s_b(m * n) ≤ s_b(m) * s_b(n)`. -/
+theorem digitSum_mul_le {b : ℕ} (hb : 2 ≤ b) (m n : ℕ) :
+    digitSum b (m * n) ≤ digitSum b m * digitSum b n := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp [digitSum_zero]
+    · have hb1 : 1 < b := by omega
+      have hdecn := digitSum_eq_mod_add_div hb1 hn
+      have hq : n / b < n := Nat.div_lt_self hn (by omega)
+      have hmn : m * n = b * (m * (n / b)) + m * (n % b) := by
+        conv_lhs => rw [← Nat.div_add_mod n b]
+        ring
+      rw [hmn]
+      have hadd := digitSum_add_le hb (b * (m * (n / b))) (m * (n % b))
+      have h1 : digitSum b (b * (m * (n / b))) = digitSum b (m * (n / b)) := digitSum_mul_base hb1
+      have h2 : digitSum b (m * (n % b)) ≤ digitSum b m * (n % b) :=
+        digitSum_mul_le_of_lt hb (Nat.mod_lt n (by omega))
+      have h3 : digitSum b (m * (n / b)) ≤ digitSum b m * digitSum b (n / b) := ih (n / b) hq
+      rw [h1] at hadd
+      rw [hdecn]
+      nlinarith
+
 end GoldbachCircleToolkit.DigitSumKit

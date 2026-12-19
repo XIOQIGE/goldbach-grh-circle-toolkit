@@ -43,4 +43,9 @@ theorem digitSum_add_example :
     digitSum 10 (1234 + 5678) ≤ digitSum 10 1234 + digitSum 10 5678 :=
   digitSum_add_le (by decide) 1234 5678
 
+/-- The digit sum is submultiplicative: `12 * 34 = 408` has digit sum `12` ≤ `3 * 7`. -/
+theorem digitSum_mul_example :
+    digitSum 10 (12 * 34) ≤ digitSum 10 12 * digitSum 10 34 :=
+  digitSum_mul_le (by decide) 12 34
+
 end GoldbachCircleToolkitExamples.DigitSum
