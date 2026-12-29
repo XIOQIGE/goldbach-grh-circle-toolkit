@@ -2,7 +2,7 @@
   "id": "FrobeniusNumberKit",
   "kind": "lean",
   "stage": "algebra",
-  "summary": "Frobenius number of two coprime integers: for coprime a, b >= 2, a*b - a - b is not of the form a*x + b*y with x, y : N, every larger n is, hence a*b - a - b is the greatest non-representable number (IsGreatest); for 0 <= n <= a*b - a - b exactly one of n and its complement is representable; and Sylvester's count: exactly (a - 1)*(b - 1)/2 positive integers are not representable.",
+  "summary": "Frobenius number of two coprime integers: for coprime a, b >= 2 the three Frobenius-number statements (a*b - a - b is not representable, every larger n is, and the IsGreatest characterization) are corollaries of Mathlib's frobeniusNumber_pair via AddSubmonoid.mem_closure_pair; this module's own contribution is that for 0 <= n <= a*b - a - b exactly one of n and its complement is representable, and Sylvester's count: exactly (a - 1)*(b - 1)/2 positive integers are not representable.",
   "path": "lean/GoldbachCircleToolkit/FrobeniusNumberKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.FrobeniusNumberKit.frobenius_not_representable",
