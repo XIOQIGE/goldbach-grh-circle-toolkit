@@ -15,16 +15,18 @@ limitations under the License.
 -/
 
 import GoldbachCircleToolkit.DivisorParityKit
+import GoldbachCircleToolkit.DivisorsOddCountKit
 
 open Finset
 
 namespace GoldbachCircleToolkitExamples.DivisorParity
 
 open GoldbachCircleToolkit.DivisorParity
+open GoldbachCircleToolkit.DivisorsOddCountKit
 
 /-- `36 = 6²`, so `36` has an odd number of divisors. -/
 theorem thirtySix_odd_divisors : Odd (Nat.divisors 36).card :=
-  (odd_card_divisors_iff (by norm_num)).mpr ⟨6, by norm_num⟩
+  (card_divisors_odd_iff (by norm_num)).mpr ⟨6, by norm_num⟩
 
 /-- `36` is a square, so its sum of divisors is odd. -/
 theorem thirtySix_odd_sum_divisors :
@@ -36,9 +38,8 @@ theorem two_odd_sum_divisors :
     Odd (∑ d ∈ Nat.divisors 2, d) :=
   (odd_sum_divisors_iff (by norm_num)).mpr (Or.inr ⟨1, by norm_num⟩)
 
-/-- The prime-factorization criterion applied to `n = 12`: every odd prime occurs with an
-even exponent (`12 = 2² * 3` has exponent `1` at the odd prime `3`, so the sum of divisors
-is not odd). -/
+/-- The criterion fails for `n = 12`: the odd prime `3` occurs in `12` with the odd
+exponent `1`, so `σ₁(12) = 28` is even. -/
 theorem twelve_sigma_not_odd :
     ¬ Odd (ArithmeticFunction.sigma 1 12) := by
   rw [odd_sigma_one_iff_factorization (by norm_num)]

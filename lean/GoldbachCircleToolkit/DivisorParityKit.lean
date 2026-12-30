@@ -19,25 +19,21 @@ import Mathlib
 open Finset
 
 /-!
-# Parity of the divisor count and the sum of divisors
+# Parity of the sum of divisors
 
-For a positive integer `n`:
+For a positive integer `n`, `odd_sigma_one_iff_factorization` characterizes when the sum of
+divisors `σ₁(n) = ∑ d | n, d` is odd: every prime `p ≠ 2` occurs in `n` with an even
+exponent. `odd_sigma_one_iff` and `odd_sum_divisors_iff` rewrite this as the classical
+statement that `σ₁(n)` is odd exactly when `n` is a square or twice a square.
 
-- `odd_card_divisors_iff` proves that `n` has an odd number of positive divisors
-  exactly when `n` is a perfect square.
-- `odd_sigma_one_iff_factorization` characterizes when the sum of divisors
-  `σ₁(n) = ∑ d | n, d` is odd: every prime `p ≠ 2` occurs in `n` with an even
-  exponent.
-- `odd_sigma_one_iff` and `odd_sum_divisors_iff` rewrite this as the classical
-  statement that `σ₁(n)` is odd exactly when `n` is a square or twice a square.
-
-The proofs read the divisor count and the sum of divisors off the prime
-factorization (`Nat.card_divisors` and
-`ArithmeticFunction.sigma_eq_prod_primeFactors_sum_range_factorization_pow_mul`)
-and analyze the parity of the resulting products and geometric sums.
+The proofs read the sum of divisors off the prime factorization
+(`ArithmeticFunction.sigma_eq_prod_primeFactors_sum_range_factorization_pow_mul`) and analyze
+the parity of the resulting products and geometric sums. The companion statement that `n`
+has an odd number of divisors exactly when `n` is a square is already proved in
+`GoldbachCircleToolkit.DivisorsOddCountKit`; the demo uses that theorem instead of
+restating it.
 
 *References:*
-- [OEIS A000005: number of divisors](https://oeis.org/A000005)
 - [OEIS A000203: sum of divisors](https://oeis.org/A000203)
 - [Wikipedia: Divisor function](https://en.wikipedia.org/wiki/Divisor_function)
 -/
@@ -58,31 +54,6 @@ private lemma odd_prod_iff {ι : Type*} {s : Finset ι} {g : ι → ℕ} :
         · exact h.2 i his
       · intro h
         exact ⟨h a (Finset.mem_insert_self a s), fun i hi => h i (Finset.mem_insert_of_mem hi)⟩
-
-/-- A positive integer has an odd number of divisors exactly when it is a perfect square. -/
-theorem odd_card_divisors_iff {n : ℕ} (hn : n ≠ 0) :
-    Odd (Nat.divisors n).card ↔ IsSquare n := by
-  rw [Nat.isSquare_iff_even_factorization, Nat.card_divisors hn, odd_prod_iff]
-  constructor
-  · intro h p _
-    by_cases hmem : p ∈ n.primeFactors
-    · have hodd : Odd (n.factorization p + 1) := h p hmem
-      exact Nat.not_odd_iff_even.mp (Nat.odd_add_one.mp hodd)
-    · have hsupp : p ∉ n.factorization.support := by
-        simpa [Nat.support_factorization] using hmem
-      have hzero : n.factorization p = 0 := by
-        by_contra hne
-        exact hsupp (Finsupp.mem_support_iff.mpr hne)
-      simp [hzero]
-  · intro h p hp
-    rw [Nat.odd_add_one, Nat.not_odd_iff_even]
-    exact h p (Nat.prime_of_mem_primeFactors hp)
-
-/-- A positive integer has an even number of divisors exactly when it is not a perfect
-square. -/
-theorem even_card_divisors_iff {n : ℕ} (hn : n ≠ 0) :
-    Even (Nat.divisors n).card ↔ ¬ IsSquare n := by
-  rw [← Nat.not_odd_iff_even, odd_card_divisors_iff hn]
 
 private lemma odd_geom_sum_of_even {p : ℕ} (hp : Even p) (e : ℕ) :
     Odd (∑ i ∈ Finset.range (e + 1), p ^ i) := by
