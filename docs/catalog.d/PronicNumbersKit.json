@@ -1,0 +1,31 @@
+{
+  "id": "PronicNumbersKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Pronic (oblong) numbers 0, 2, 6, 12, 20, ...: the recurrence, twice the triangular numbers, the identity 4P(n)+1 = (2n+1)^2, strict monotonicity, evenness, and the sum identity 3 * (sum of first n pronic numbers) + n = n^3.",
+  "path": "lean/GoldbachCircleToolkit/PronicNumbersKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.PronicNumbers.pronic",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_zero",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_one",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_two",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_three",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_four",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_five",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_succ",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_eq_two_mul_triangular",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_four_mul_add_one",
+    "GoldbachCircleToolkit.PronicNumbers.pronic_strictMono",
+    "GoldbachCircleToolkit.PronicNumbers.even_pronic",
+    "GoldbachCircleToolkit.PronicNumbers.three_mul_sum_pronic_add_self"
+  ],
+  "references": [
+    "lean/Examples/PronicNumbersKitDemo.lean",
+    "docs/attribution.d/PronicNumbersKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.PronicNumbersKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.TetrahedralKit"
+  ]
+}
