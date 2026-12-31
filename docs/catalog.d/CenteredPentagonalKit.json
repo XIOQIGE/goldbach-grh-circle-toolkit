@@ -1,0 +1,31 @@
+{
+  "id": "CenteredPentagonalKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Centered pentagonal numbers 1, 6, 16, 31, 51, ...: the layer recurrence, the binomial-coefficient description 1 + 5 * choose (n+1) 2, the identity 2c(n) = 5n^2 + 5n + 2, strict monotonicity, the relation to centered triangular numbers, and the sum identity sum_{k<n} c(k) = n + 5 * choose (n+1) 3.",
+  "path": "lean/GoldbachCircleToolkit/CenteredPentagonalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_zero",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_one",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_two",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_three",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_four",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_five",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_succ",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_eq_add_choose",
+    "GoldbachCircleToolkit.CenteredPentagonal.two_mul_centeredPentagonal",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_strictMono",
+    "GoldbachCircleToolkit.CenteredPentagonal.centeredPentagonal_eq_centeredTriangular_add",
+    "GoldbachCircleToolkit.CenteredPentagonal.sum_centeredPentagonal"
+  ],
+  "references": [
+    "lean/Examples/CenteredPentagonalKitDemo.lean",
+    "docs/attribution.d/CenteredPentagonalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CenteredPentagonalKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.CenteredTriangularKit"
+  ]
+}
