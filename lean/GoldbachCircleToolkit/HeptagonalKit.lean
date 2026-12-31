@@ -15,6 +15,7 @@ limitations under the License.
 -/
 
 import Mathlib
+import GoldbachCircleToolkit.TetrahedralKit
 
 /-!
 # Heptagonal numbers
@@ -24,6 +25,8 @@ The module proves the recurrence and the identity
 `2 * heptagonal n + 3 * n = 5 * n ^ 2`, identifies the sequence with
 `n + 5 * choose n 2`, and proves strict monotonicity and the parity pattern
 (a heptagonal number is odd exactly at indices congruent to 1 or 2 modulo 4).
+The parity pattern is derived from the triangular-number parity in
+`TetrahedralKit`.
 
 *References:*
 - [OEIS A000566: Heptagonal numbers](https://oeis.org/A000566)
@@ -88,41 +91,29 @@ theorem heptagonal_strictMono : StrictMono heptagonal := by
   rw [heptagonal_succ]
   omega
 
-private theorem heptagonal_mod_two_period_four (n : ℕ) :
-    heptagonal (n + 4) % 2 = heptagonal n % 2 := by
-  have h4 : heptagonal (n + 4) = heptagonal n + (20 * n + 34) := by
-    rw [show n + 4 = (n + 3) + 1 by omega, heptagonal_succ,
-      show n + 3 = (n + 2) + 1 by omega, heptagonal_succ,
-      show n + 2 = (n + 1) + 1 by omega, heptagonal_succ, heptagonal_succ]
+/-- The parity of a heptagonal number agrees with the parity of the corresponding
+triangular number, since `heptagonal n = n + 5 * choose n 2` and
+`triangular n = n + choose n 2`. -/
+theorem heptagonal_mod_two_eq_triangular (n : ℕ) :
+    heptagonal n % 2 = Tetrahedral.triangular n % 2 := by
+  rw [heptagonal_eq_add_choose]
+  have hchoose : Nat.choose (n + 1) 2 = Nat.choose n 2 + n := by
+    rw [show 2 = 1 + 1 by norm_num, Nat.choose_succ_succ, Nat.choose_one_right]
     ring
-  rw [h4]
+  unfold Tetrahedral.triangular
+  rw [hchoose]
   omega
-
-/-- Heptagonal numbers are odd exactly at indices congruent to 1 or 2 modulo 4. -/
-theorem heptagonal_mod_two (n : ℕ) :
-    heptagonal n % 2 = if n % 4 = 1 ∨ n % 4 = 2 then 1 else 0 := by
-  have hshift : ∀ q r, heptagonal (4 * q + r) % 2 = heptagonal r % 2 := by
-    intro q r
-    induction q with
-    | zero => simp
-    | succ q ih =>
-      rw [show 4 * (q + 1) + r = (4 * q + r) + 4 by omega, heptagonal_mod_two_period_four]
-      exact ih
-  have hdecomp : n = 4 * (n / 4) + n % 4 := (Nat.div_add_mod n 4).symm
-  rw [hdecomp, hshift]
-  have hlt : n % 4 < 4 := Nat.mod_lt n (by norm_num)
-  interval_cases n % 4 <;> norm_num [heptagonal]
 
 /-- Heptagonal numbers are odd exactly at indices 1 or 2 modulo 4. -/
 theorem odd_heptagonal_iff (n : ℕ) :
     Odd (heptagonal n) ↔ n % 4 = 1 ∨ n % 4 = 2 := by
-  rw [Nat.odd_iff, heptagonal_mod_two]
+  rw [Nat.odd_iff, heptagonal_mod_two_eq_triangular, Tetrahedral.triangular_mod_two]
   by_cases h : n % 4 = 1 ∨ n % 4 = 2 <;> simp [h]
 
 /-- Heptagonal numbers are even exactly at indices 0 or 3 modulo 4. -/
 theorem even_heptagonal_iff (n : ℕ) :
     Even (heptagonal n) ↔ n % 4 = 0 ∨ n % 4 = 3 := by
-  rw [Nat.even_iff, heptagonal_mod_two]
+  rw [Nat.even_iff, heptagonal_mod_two_eq_triangular, Tetrahedral.triangular_mod_two]
   have hlt : n % 4 < 4 := Nat.mod_lt n (by norm_num)
   by_cases h : n % 4 = 1 ∨ n % 4 = 2
   · have h' : ¬ (n % 4 = 0 ∨ n % 4 = 3) := by omega

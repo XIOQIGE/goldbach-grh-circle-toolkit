@@ -15,7 +15,7 @@
     "GoldbachCircleToolkit.Heptagonal.two_mul_heptagonal_add_three_mul_self",
     "GoldbachCircleToolkit.Heptagonal.heptagonal_eq_add_choose",
     "GoldbachCircleToolkit.Heptagonal.heptagonal_strictMono",
-    "GoldbachCircleToolkit.Heptagonal.heptagonal_mod_two",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_mod_two_eq_triangular",
     "GoldbachCircleToolkit.Heptagonal.odd_heptagonal_iff",
     "GoldbachCircleToolkit.Heptagonal.even_heptagonal_iff"
   ],
@@ -25,6 +25,7 @@
   ],
   "import": "GoldbachCircleToolkit.HeptagonalKit",
   "imports": [
-    "Mathlib"
+    "Mathlib",
+    "GoldbachCircleToolkit.TetrahedralKit"
   ]
 }
