@@ -1,0 +1,31 @@
+{
+  "id": "HeptagonalKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Heptagonal numbers 0, 1, 7, 18, 34, ...: the additive recurrence, the identity 2*heptagonal n + 3n = 5n^2, the description n + 5 * choose n 2, strict monotonicity and the parity pattern (odd exactly at residues 1 and 2 modulo 4).",
+  "path": "lean/GoldbachCircleToolkit/HeptagonalKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Heptagonal.heptagonal",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_zero",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_one",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_two",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_three",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_four",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_succ",
+    "GoldbachCircleToolkit.Heptagonal.two_mul_heptagonal_add_three_mul_self",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_eq_add_choose",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_strictMono",
+    "GoldbachCircleToolkit.Heptagonal.heptagonal_mod_two_eq_triangular",
+    "GoldbachCircleToolkit.Heptagonal.odd_heptagonal_iff",
+    "GoldbachCircleToolkit.Heptagonal.even_heptagonal_iff"
+  ],
+  "references": [
+    "lean/Examples/HeptagonalKitDemo.lean",
+    "docs/attribution.d/HeptagonalKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.HeptagonalKit",
+  "imports": [
+    "Mathlib",
+    "GoldbachCircleToolkit.TetrahedralKit"
+  ]
+}
