@@ -1,0 +1,32 @@
+{
+  "id": "StarNumberKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Star numbers 1, 13, 37, 73, 121, ...: the layer recurrence, the descriptions 1 + 12 * choose (n+1) 2 and 6n(n+1)+1, the identity 2S(n)+1 = 3(2n+1)^2, strict monotonicity, oddness, and the sum identity (sum of the first n star numbers) + n = 2n^3.",
+  "path": "lean/GoldbachCircleToolkit/StarNumberKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.StarNumber.starNumber",
+    "GoldbachCircleToolkit.StarNumber.starNumber_zero",
+    "GoldbachCircleToolkit.StarNumber.starNumber_one",
+    "GoldbachCircleToolkit.StarNumber.starNumber_two",
+    "GoldbachCircleToolkit.StarNumber.starNumber_three",
+    "GoldbachCircleToolkit.StarNumber.starNumber_four",
+    "GoldbachCircleToolkit.StarNumber.starNumber_five",
+    "GoldbachCircleToolkit.StarNumber.starNumber_succ",
+    "GoldbachCircleToolkit.StarNumber.starNumber_eq_add_choose",
+    "GoldbachCircleToolkit.StarNumber.starNumber_eq_mul",
+    "GoldbachCircleToolkit.StarNumber.two_mul_starNumber_add_one",
+    "GoldbachCircleToolkit.StarNumber.starNumber_strictMono",
+    "GoldbachCircleToolkit.StarNumber.starNumber_mod_two",
+    "GoldbachCircleToolkit.StarNumber.odd_starNumber",
+    "GoldbachCircleToolkit.StarNumber.sum_starNumber_add_self"
+  ],
+  "references": [
+    "lean/Examples/StarNumberKitDemo.lean",
+    "docs/attribution.d/StarNumberKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.StarNumberKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
