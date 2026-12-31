@@ -1,0 +1,25 @@
+{
+  "id": "RankedCycleLimitKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "Prove convergence of ranked cycle lengths under general finite permutation laws from lower bounds on expected counts of roots in distinct cycles. The limit is a sorted stick-breaking law with independent Beta(1, r + 1) fractions.",
+  "path": "lean/GoldbachCircleToolkit/RankedCycleLimitKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.RankedCycles.RankBeta.MomentLower",
+    "GoldbachCircleToolkit.RankedCycles.RankBeta.ranked_limit",
+    "GoldbachCircleToolkit.RankedCycles.RankPerm.enum",
+    "GoldbachCircleToolkit.RankedCycles.RankPerm.tuples",
+    "GoldbachCircleToolkit.RankedCycles.RankPerm.bound",
+    "GoldbachCircleToolkit.RankedCycles.RankPerm.good",
+    "GoldbachCircleToolkit.RankedCycles.RankBeta.discrete_grid",
+    "GoldbachCircleToolkit.RankedCycles.RankBeta.permGood"
+  ],
+  "references": [
+    "docs/attribution.d/RankedCycleLimitKit.md",
+    "lean/Examples/RankedCycleLimitKitDemo.lean"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.RankedCycleLimitKit"
+}
