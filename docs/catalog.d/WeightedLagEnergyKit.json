@@ -1,0 +1,28 @@
+{
+  "id": "WeightedLagEnergyKit",
+  "kind": "lean",
+  "stage": "harmonic",
+  "summary": "Control the squared norm of a weighted difference table from Fourier bounds on one input. Allows missing samples and Gram matrix errors on sparse supports. Integer specialization uses distinct lag residues on a cyclic grid.",
+  "path": "lean/GoldbachCircleToolkit/WeightedLagEnergyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.testSum",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.lags",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.table",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.testSum_table",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.defect",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.abs_energy_sub_le",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.lag_energy_le_off",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.lag_energy_le",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.lag_energy_le_of_orthogonal",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.int_lag_energy_le_off",
+    "GoldbachCircleToolkit.WeightedLagEnergyKit.int_lag_energy_le"
+  ],
+  "references": [
+    "lean/Examples/WeightedLagEnergyKitDemo.lean",
+    "docs/attribution.d/WeightedLagEnergyKit.md"
+  ],
+  "imports": [
+    "Mathlib"
+  ],
+  "import": "GoldbachCircleToolkit.WeightedLagEnergyKit"
+}
