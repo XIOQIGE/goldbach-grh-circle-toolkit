@@ -1,0 +1,38 @@
+{
+  "id": "DelannoyKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Delannoy numbers D(m,n), counting lattice paths with east, north and diagonal steps: boundary values, symmetry, positivity, strict monotonicity in a positive coordinate, the row formulas D(m,1)=2m+1, D(1,n)=2n+1 and D(2,n)=2n^2+2n+1, the diagonal recurrence D(n+1,n+1)=2D(n,n+1)+D(n,n), central Delannoy values 1, 3, 13, 63, 321, 1683, oddness and strict monotonicity of the central sequence.",
+  "path": "lean/GoldbachCircleToolkit/DelannoyKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Delannoy.delannoy",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy",
+    "GoldbachCircleToolkit.Delannoy.delannoy_zero_left",
+    "GoldbachCircleToolkit.Delannoy.delannoy_zero_right",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_zero",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_one",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_two",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_three",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_four",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_five",
+    "GoldbachCircleToolkit.Delannoy.delannoy_symm",
+    "GoldbachCircleToolkit.Delannoy.delannoy_pos",
+    "GoldbachCircleToolkit.Delannoy.delannoy_lt_succ_left",
+    "GoldbachCircleToolkit.Delannoy.delannoy_lt_succ_right",
+    "GoldbachCircleToolkit.Delannoy.delannoy_mul_one",
+    "GoldbachCircleToolkit.Delannoy.delannoy_one_mul",
+    "GoldbachCircleToolkit.Delannoy.delannoy_two_mul",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_succ",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_odd",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_lt_succ",
+    "GoldbachCircleToolkit.Delannoy.centralDelannoy_strictMono"
+  ],
+  "references": [
+    "lean/Examples/DelannoyKitDemo.lean",
+    "docs/attribution.d/DelannoyKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.DelannoyKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
