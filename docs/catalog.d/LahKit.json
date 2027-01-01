@@ -1,0 +1,34 @@
+{
+  "id": "LahKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Lah numbers L(n,k), counting partitions of an n-element set into k nonempty linearly ordered blocks, defined by the integer recurrence L(n+1,k+1)=L(n,k)+(n+k+1)L(n,k+1): first values, vanishing above the diagonal, diagonal value 1, positivity for 1≤k≤n, the subdiagonal formula L(n+1,n)=(n+1)n and the first-column factorial identity L(n+1,1)=(n+1)!.",
+  "path": "lean/GoldbachCircleToolkit/LahKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Lah.lah",
+    "GoldbachCircleToolkit.Lah.lah_zero_zero",
+    "GoldbachCircleToolkit.Lah.lah_zero_succ",
+    "GoldbachCircleToolkit.Lah.lah_succ_zero",
+    "GoldbachCircleToolkit.Lah.lah_succ_succ",
+    "GoldbachCircleToolkit.Lah.lah_one_one",
+    "GoldbachCircleToolkit.Lah.lah_two_one",
+    "GoldbachCircleToolkit.Lah.lah_two_two",
+    "GoldbachCircleToolkit.Lah.lah_three_one",
+    "GoldbachCircleToolkit.Lah.lah_three_two",
+    "GoldbachCircleToolkit.Lah.lah_three_three",
+    "GoldbachCircleToolkit.Lah.lah_four_two",
+    "GoldbachCircleToolkit.Lah.lah_eq_zero_of_lt",
+    "GoldbachCircleToolkit.Lah.lah_self",
+    "GoldbachCircleToolkit.Lah.lah_pos",
+    "GoldbachCircleToolkit.Lah.lah_succ_self",
+    "GoldbachCircleToolkit.Lah.lah_succ_one"
+  ],
+  "references": [
+    "lean/Examples/LahKitDemo.lean",
+    "docs/attribution.d/LahKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LahKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
