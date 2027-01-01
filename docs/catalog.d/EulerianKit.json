@@ -1,0 +1,34 @@
+{
+  "id": "EulerianKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Zero-indexed Eulerian numbers A(n,k), counting permutations of n elements with k descents, defined by A(n+1,k+1)=(k+2)A(n,k+1)+(n-k)A(n,k): first values, vanishing for n≤k with n>0, positivity on k<n, final entry A(n+1,n)=1, and the second-column identity A(n+2,1)+n+3=2^(n+2).",
+  "path": "lean/GoldbachCircleToolkit/EulerianKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Eulerian.eulerian",
+    "GoldbachCircleToolkit.Eulerian.eulerian_zero_zero",
+    "GoldbachCircleToolkit.Eulerian.eulerian_zero_succ",
+    "GoldbachCircleToolkit.Eulerian.eulerian_succ_zero",
+    "GoldbachCircleToolkit.Eulerian.eulerian_succ_succ",
+    "GoldbachCircleToolkit.Eulerian.eulerian_two_one",
+    "GoldbachCircleToolkit.Eulerian.eulerian_three_one",
+    "GoldbachCircleToolkit.Eulerian.eulerian_three_two",
+    "GoldbachCircleToolkit.Eulerian.eulerian_four_one",
+    "GoldbachCircleToolkit.Eulerian.eulerian_four_two",
+    "GoldbachCircleToolkit.Eulerian.eulerian_four_three",
+    "GoldbachCircleToolkit.Eulerian.eulerian_five_one",
+    "GoldbachCircleToolkit.Eulerian.eulerian_five_two",
+    "GoldbachCircleToolkit.Eulerian.eulerian_eq_zero_of_le",
+    "GoldbachCircleToolkit.Eulerian.eulerian_succ_self",
+    "GoldbachCircleToolkit.Eulerian.eulerian_pos",
+    "GoldbachCircleToolkit.Eulerian.eulerian_succ_one"
+  ],
+  "references": [
+    "lean/Examples/EulerianKitDemo.lean",
+    "docs/attribution.d/EulerianKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.EulerianKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
