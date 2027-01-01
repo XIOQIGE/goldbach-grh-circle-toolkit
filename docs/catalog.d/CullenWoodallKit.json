@@ -1,0 +1,43 @@
+{
+  "id": "CullenWoodallKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Cullen numbers n * 2^n + 1 (1, 3, 9, 25, 65, 161, ...) and the shifted Woodall numbers (n+1) * 2^(n+1) - 1 (1, 7, 23, 63, 159, 383, ...): recurrences, parity, 2-adic descriptions, strict monotonicity, the relation cullen (n+1) = woodall n + 2, and the sum identity sum_{k < n+2} cullen k = n * 2^(n+2) + n + 4.",
+  "path": "lean/GoldbachCircleToolkit/CullenWoodallKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.CullenWoodall.cullen",
+    "GoldbachCircleToolkit.CullenWoodall.woodall",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_zero",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_one",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_two",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_three",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_four",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_five",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_zero",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_one",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_two",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_three",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_four",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_five",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_succ",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_succ",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_odd",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_odd",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_sub_one",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_add_one",
+    "GoldbachCircleToolkit.CullenWoodall.two_pow_dvd_cullen_sub_one",
+    "GoldbachCircleToolkit.CullenWoodall.two_pow_succ_dvd_woodall_add_one",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_succ_eq_woodall_add_two",
+    "GoldbachCircleToolkit.CullenWoodall.cullen_strictMono",
+    "GoldbachCircleToolkit.CullenWoodall.woodall_strictMono",
+    "GoldbachCircleToolkit.CullenWoodall.sum_cullen"
+  ],
+  "references": [
+    "lean/Examples/CullenWoodallKitDemo.lean",
+    "docs/attribution.d/CullenWoodallKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.CullenWoodallKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
