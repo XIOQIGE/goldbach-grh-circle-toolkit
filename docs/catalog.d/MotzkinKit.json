@@ -1,0 +1,34 @@
+{
+  "id": "MotzkinKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Motzkin numbers 1, 1, 2, 4, 9, 21, 51, 127, ...: the first-return recurrence M(n+2)=M(n+1)+sum_{k≤n}M(k)M(n-k), first values to M(10), positivity, strict growth from the second term, and strict monotonicity of the shifted sequence.",
+  "path": "lean/GoldbachCircleToolkit/MotzkinKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Motzkin.motzkin",
+    "GoldbachCircleToolkit.Motzkin.motzkin_zero",
+    "GoldbachCircleToolkit.Motzkin.motzkin_one",
+    "GoldbachCircleToolkit.Motzkin.motzkin_add_two",
+    "GoldbachCircleToolkit.Motzkin.motzkin_add_two_range",
+    "GoldbachCircleToolkit.Motzkin.motzkin_two",
+    "GoldbachCircleToolkit.Motzkin.motzkin_three",
+    "GoldbachCircleToolkit.Motzkin.motzkin_four",
+    "GoldbachCircleToolkit.Motzkin.motzkin_five",
+    "GoldbachCircleToolkit.Motzkin.motzkin_six",
+    "GoldbachCircleToolkit.Motzkin.motzkin_seven",
+    "GoldbachCircleToolkit.Motzkin.motzkin_eight",
+    "GoldbachCircleToolkit.Motzkin.motzkin_nine",
+    "GoldbachCircleToolkit.Motzkin.motzkin_ten",
+    "GoldbachCircleToolkit.Motzkin.motzkin_pos",
+    "GoldbachCircleToolkit.Motzkin.motzkin_lt_succ",
+    "GoldbachCircleToolkit.Motzkin.motzkin_strictMono_succ"
+  ],
+  "references": [
+    "lean/Examples/MotzkinKitDemo.lean",
+    "docs/attribution.d/MotzkinKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.MotzkinKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
