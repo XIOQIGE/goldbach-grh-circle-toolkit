@@ -1,0 +1,35 @@
+{
+  "id": "LeonardoKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Leonardo numbers 1, 1, 3, 5, 9, 15, 25, 41, ...: the recurrence L(n+2)=L(n+1)+L(n)+1, the Fibonacci closed form L(n)+1=2F(n+1), positivity, oddness of every term, strict monotonicity from index one, and the partial-sum identity sum_{k<n}L(k)+n+1=L(n+1).",
+  "path": "lean/GoldbachCircleToolkit/LeonardoKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.Leonardo.leonardo",
+    "GoldbachCircleToolkit.Leonardo.leonardo_zero",
+    "GoldbachCircleToolkit.Leonardo.leonardo_one",
+    "GoldbachCircleToolkit.Leonardo.leonardo_add_two",
+    "GoldbachCircleToolkit.Leonardo.leonardo_two",
+    "GoldbachCircleToolkit.Leonardo.leonardo_three",
+    "GoldbachCircleToolkit.Leonardo.leonardo_four",
+    "GoldbachCircleToolkit.Leonardo.leonardo_five",
+    "GoldbachCircleToolkit.Leonardo.leonardo_six",
+    "GoldbachCircleToolkit.Leonardo.leonardo_seven",
+    "GoldbachCircleToolkit.Leonardo.leonardo_eight",
+    "GoldbachCircleToolkit.Leonardo.leonardo_add_one",
+    "GoldbachCircleToolkit.Leonardo.leonardo_eq_fib",
+    "GoldbachCircleToolkit.Leonardo.leonardo_pos",
+    "GoldbachCircleToolkit.Leonardo.odd_leonardo",
+    "GoldbachCircleToolkit.Leonardo.leonardo_lt_succ",
+    "GoldbachCircleToolkit.Leonardo.leonardo_strictMono_succ",
+    "GoldbachCircleToolkit.Leonardo.sum_leonardo"
+  ],
+  "references": [
+    "lean/Examples/LeonardoKitDemo.lean",
+    "docs/attribution.d/LeonardoKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.LeonardoKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
