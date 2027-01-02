@@ -1,0 +1,34 @@
+{
+  "id": "NarayanaCowsKit",
+  "kind": "lean",
+  "stage": "algebra",
+  "summary": "Narayana's cows sequence 1, 1, 1, 2, 3, 4, 6, 9, 13, ...: the recurrence a(n+3)=a(n+2)+a(n), the first values, positivity, strict monotonicity from the third term, and the partial-sum identity sum_{k<n}a(k)+1=a(n+2).",
+  "path": "lean/GoldbachCircleToolkit/NarayanaCowsKit.lean",
+  "symbols": [
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_zero",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_one",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_two",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_add_three",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_three",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_four",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_five",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_six",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_seven",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_eight",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_nine",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_ten",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_pos",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_lt_succ",
+    "GoldbachCircleToolkit.NarayanaCows.narayanaCows_strictMono_succ",
+    "GoldbachCircleToolkit.NarayanaCows.sum_narayanaCows"
+  ],
+  "references": [
+    "lean/Examples/NarayanaCowsKitDemo.lean",
+    "docs/attribution.d/NarayanaCowsKit.md"
+  ],
+  "import": "GoldbachCircleToolkit.NarayanaCowsKit",
+  "imports": [
+    "Mathlib"
+  ]
+}
